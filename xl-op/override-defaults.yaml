@@ -1,6 +1,6 @@
-RepositoryNameDeploy: xebialabs
-OperatorImageTagDeploy: 26.1.7-1115.130
-ImageTagDeploy: 26.1.7-1115.130
+RepositoryNameDeploy: xebialabsunsupported
+OperatorImageTagDeploy: 26.1.8-1202.1008
+ImageTagDeploy: 26.1.8-1202.1008
 RepositoryNameRelease: 'xebialabsunsupported'
 OperatorImageTagRelease: 26.1.8-1202.1008
 ImageTagRelease: 26.1.8-1202.1008
