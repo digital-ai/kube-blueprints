@@ -45,10 +45,10 @@ The blueprint optionally deploys the AI stack alongside Digital.ai Release. Two
 Helm subcharts are wired into the `dai-release` CR template
 (`xl-op/digitalai/dai-release/kubernetes-generic/dai-release_cr_default.yaml.tmpl`):
 
-| Subchart                  | Image (default in `xl-op/override-defaults.yaml`)   | Purpose                                                                 |
+| Subchart                  | Image (repo/tag set by `RepositoryName*`/`ImageTag*` in `xl-op/override-defaults.yaml`) | Purpose                                                                 |
 | ------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------- |
-| `release-assistant-helm-chart` | `xebialabsunsupported/dai-release-assistant:26.3.0` | Release AI Assistant                                                      |
-| `llm-service-helm-chart`  | `xebialabsunsupported/llm-service-api:0.0.1.284` (+ `llm-service-dbinit`) | Embedded LLM provider (OpenAI / Anthropic / …) with configurable JSON   |
+| `release-assistant-helm-chart` | `xebialabsunsupported/dai-release-assistant` (`ImageTagReleaseAssistant`) | Release AI Assistant                                                      |
+| `llm-service-helm-chart`  | `xebialabsunsupported/llm-service-api` (`ImageTagLlmService`, + `llm-service-dbinit`) | Embedded LLM provider (OpenAI / Anthropic / …) with configurable JSON   |
 
 When the Assistant or LLM Service is installed, the blueprint automatically
 provisions two databases on the target PostgreSQL instance:
@@ -147,9 +147,11 @@ Runner setup includes:
 │   │   └── templates/apps/{deploy,release}/
 │   └── e2e/                                     # End-to-end test scenarios
 ├── scripts/                                     # Trivy scan, image list, integ-test, answers
+├── publish_https.sh / publish_local_https.sh    # Publish helpers
 ├── documentation/                               # Docusaurus sources (md, scripts/js)
 ├── docs/                                        # Generated static documentation site
-├── build/                                       # Gradle output (charts, distributions zip)
+├── buildSrc/                                    # Gradle helper tasks (chart download, docs generation)
+├── build/                                       # Gradle output (created by the build; not committed)
 ├── Jenkinsfile                                  # CI: build + vulnerability scan
 ├── index.json                                   # Ordered list of blueprint directories
 ├── settings.gradle.kts
@@ -293,7 +295,7 @@ graph TD
 
 - **JDK 21** (the build pins `languageLevel=21`)
 - **Node 24** + **Yarn 1.22** (used for Docusaurus documentation generation)
-- The `installHelm` Gradle task downloads Helm 4.3 automatically on first build.
+- The `installHelm` Gradle task downloads Helm (`helmVersion` in `gradle.properties`, currently 4.3.1) automatically; it is used to fetch the `release-runner-helm-chart` (`getRemoteRunnerHelmChart`, git over ssh by default, `-PgitProtocol`, `-Pbranch`).
 
 ### Key Gradle tasks
 
@@ -305,6 +307,8 @@ graph TD
 | `./gradlew yarnRunStart`                               | Run the Docusaurus dev server locally.                                                  |
 | `./gradlew uploadArchives`                             | Publish the archive to the configured Nexus repository.                                 |
 | `./gradlew syncToDistServer -PversionToSync=<version>`  | Rsync a published archive to the public distribution server (`dist.xebialabs.com`).     |
+
+`./gradlew nebulaRelease` handles release tagging.
 
 Snapshot versions are produced with a timestamp suffix
 (`<version>-<Mdd.Hmm>`) unless `RELEASE_EXPLICIT` is set in the environment.
@@ -387,3 +391,11 @@ failure.
   tests stay in sync.
 - Run `./gradlew build` locally and ensure `tests/answers/` snapshots are
   updated before opening a pull request.
+
+---
+
+## Branches
+
+- `master` — next release (27.1.x).
+- `26.3.x-maintenance`, `26.1.x-maintenance` — maintenance branches (older `25.x`, `24.x` ones also exist).
+- `Jenkinsfile#getCurrentVersion()` and `gradle.properties` must be updated together when the version changes.
