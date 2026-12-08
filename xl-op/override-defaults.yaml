@@ -2,8 +2,8 @@ RepositoryNameDeploy: xebialabsunsupported
 OperatorImageTagDeploy: 27.1.0-beta.1207
 ImageTagDeploy: 27.1.0-beta.1207
 RepositoryNameRelease: 'xebialabsunsupported'
-OperatorImageTagRelease: 27.1.0-beta.1207
-ImageTagRelease: 27.1.0-beta.1207
+OperatorImageTagRelease: 27.1.0-beta.1208
+ImageTagRelease: 27.1.0-beta.1208
 RepositoryNameReleaseRunner: xebialabsunsupported
 ImageTagReleaseRunner: 27.1.0-beta.1207
 RepositoryNameReleaseAssistant: xebialabsunsupported
