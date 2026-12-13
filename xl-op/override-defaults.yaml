@@ -2,8 +2,8 @@ RepositoryNameDeploy: xebialabsunsupported
 OperatorImageTagDeploy: 26.1.8-1202.1008
 ImageTagDeploy: 26.1.8-1202.1008
 RepositoryNameRelease: 'xebialabsunsupported'
-OperatorImageTagRelease: 26.1.8-1202.1008
-ImageTagRelease: 26.1.8-1202.1008
+OperatorImageTagRelease: 26.1.8-1213.130
+ImageTagRelease: 26.1.8-1213.130
 RepositoryNameReleaseRunner: xebialabsunsupported
 ImageTagReleaseRunner: 26.1.8-1202.1008
 PostgresqlOperatorImageTag: 1.28.0
