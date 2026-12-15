@@ -5,7 +5,7 @@ RepositoryNameRelease: 'xebialabsunsupported'
 OperatorImageTagRelease: 27.1.0-beta.1215
 ImageTagRelease: 27.1.0-beta.1215
 RepositoryNameReleaseRunner: xebialabsunsupported
-ImageTagReleaseRunner: 27.1.0-beta.1214
+ImageTagReleaseRunner: 27.1.0-beta.1215
 RepositoryNameReleaseAssistant: xebialabsunsupported
 ImageTagReleaseAssistant: 27.1.1-SNAPSHOT
 RepositoryNameLlmService: xebialabsunsupported
