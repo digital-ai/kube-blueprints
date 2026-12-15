@@ -40,9 +40,9 @@ PreserveCrValuesRelease: |-
   {{- end }}
 PostgresqlExternalConfigRelease: |-
 {{ .PostgresqlExternalConfigRelease | indent 2  }}
-PostgresqlExternalConfigReleaseAssistantUrl: '{{ .PostgresqlExternalConfigReleaseAssistantUrl }}'
-PostgresqlExternalConfigReleaseAssistantUsername: '{{ .PostgresqlExternalConfigReleaseAssistantUsername }}'
-PostgresqlExternalConfigReleaseAssistantPassword: '{{ .PostgresqlExternalConfigReleaseAssistantPassword }}'
+PostgresqlExternalConfigAgentStudioUrl: '{{ .PostgresqlExternalConfigAgentStudioUrl }}'
+PostgresqlExternalConfigAgentStudioUsername: '{{ .PostgresqlExternalConfigAgentStudioUsername }}'
+PostgresqlExternalConfigAgentStudioPassword: '{{ .PostgresqlExternalConfigAgentStudioPassword }}'
 PostgresqlExternalConfigLlmServiceUrl: '{{ .PostgresqlExternalConfigLlmServiceUrl }}'
 PostgresqlExternalConfigLlmServiceUsername: '{{ .PostgresqlExternalConfigLlmServiceUsername }}'
 PostgresqlExternalConfigLlmServicePassword: '{{ .PostgresqlExternalConfigLlmServicePassword }}'
@@ -153,37 +153,37 @@ RepositoryNameReleaseRunner: '{{ .RepositoryNameReleaseRunner }}'
 RemoteRunnerReleaseName: '{{ .RemoteRunnerReleaseName }}'
 RemoteRunnerUseDefaultLocation: {{ .RemoteRunnerUseDefaultLocation }}
 RemoteRunnerHelmChartUrl: '{{ .RemoteRunnerHelmChartUrl }}'
-ReleaseAssistantUpgrade: {{ .ReleaseAssistantUpgrade }}
-ReleaseAssistantInstall: {{ .ReleaseAssistantInstall }}
-RepositoryNameReleaseAssistant: '{{ .RepositoryNameReleaseAssistant }}'
-ImageNameReleaseAssistant: '{{ .ImageNameReleaseAssistant }}'
-ImageTagReleaseAssistant: '{{ .ImageTagReleaseAssistant }}'
-ReleaseAssistantIngressEnabled: {{ .ReleaseAssistantIngressEnabled }}
-ReleaseAssistantIngressHostname: '{{ .ReleaseAssistantIngressHostname }}'
-ReleaseAssistantIngressTlsEnabled: {{ .ReleaseAssistantIngressTlsEnabled }}
-ReleaseAssistantIngressClassName: '{{ .ReleaseAssistantIngressClassName }}'
-ReleaseAssistantReleaseBaseUrl: '{{ .ReleaseAssistantReleaseBaseUrl }}'
-ReleaseAssistantReleaseMcpBaseUrl: '{{ .ReleaseAssistantReleaseMcpBaseUrl }}'
-ReleaseAssistantUrl: '{{ .ReleaseAssistantUrl }}'
-ReleaseAssistantOauth2TokenClientId: '{{ .ReleaseAssistantOauth2TokenClientId }}'
-ReleaseAssistantOauth2TokenClientSecret: '{{ .ReleaseAssistantOauth2TokenClientSecret }}'
-ReleaseAssistantAccountId: '{{ .ReleaseAssistantAccountId }}'
-ReleaseAssistantLlmServiceUpgrade: '{{ .ReleaseAssistantLlmServiceUpgrade }}'
-ReleaseAssistantLlmServiceInstall: '{{ .ReleaseAssistantLlmServiceInstall }}'
-ReleaseAssistantLlmServiceOnPrem: {{ .ReleaseAssistantLlmServiceOnPrem }}
+AgentStudioUpgrade: {{ .AgentStudioUpgrade }}
+AgentStudioInstall: {{ .AgentStudioInstall }}
+RepositoryNameAgentStudio: '{{ .RepositoryNameAgentStudio }}'
+ImageNameAgentStudio: '{{ .ImageNameAgentStudio }}'
+ImageTagAgentStudio: '{{ .ImageTagAgentStudio }}'
+AgentStudioIngressEnabled: {{ .AgentStudioIngressEnabled }}
+AgentStudioIngressHostname: '{{ .AgentStudioIngressHostname }}'
+AgentStudioIngressTlsEnabled: {{ .AgentStudioIngressTlsEnabled }}
+AgentStudioIngressClassName: '{{ .AgentStudioIngressClassName }}'
+AgentStudioReleaseBaseUrl: '{{ .AgentStudioReleaseBaseUrl }}'
+AgentStudioReleaseMcpBaseUrl: '{{ .AgentStudioReleaseMcpBaseUrl }}'
+AgentStudioUrl: '{{ .AgentStudioUrl }}'
+AgentStudioOauth2TokenClientId: '{{ .AgentStudioOauth2TokenClientId }}'
+AgentStudioOauth2TokenClientSecret: '{{ .AgentStudioOauth2TokenClientSecret }}'
+AgentStudioAccountId: '{{ .AgentStudioAccountId }}'
+AgentStudioLlmServiceUpgrade: '{{ .AgentStudioLlmServiceUpgrade }}'
+AgentStudioLlmServiceInstall: '{{ .AgentStudioLlmServiceInstall }}'
+AgentStudioLlmServiceOnPrem: {{ .AgentStudioLlmServiceOnPrem }}
 RepositoryNameLlmService: '{{ .RepositoryNameLlmService }}'
 ImageNameLlmService: '{{ .ImageNameLlmService }}'
 ImageTagLlmService: '{{ .ImageTagLlmService }}'
-ReleaseAssistantLlmServiceProviderConfig: |-
-{{ .ReleaseAssistantLlmServiceProviderConfig | trim | indent 2}}
-ReleaseAssistantLlmServiceSystemModelAliasMappings: |-
-{{ .ReleaseAssistantLlmServiceSystemModelAliasMappings | trim | indent 2}}
-ReleaseAssistantLlmServiceAccountId: '{{ .ReleaseAssistantLlmServiceAccountId }}'
-ReleaseAssistantLlmServiceIssuerPattern: '{{ .ReleaseAssistantLlmServiceIssuerPattern }}'
-ReleaseAssistantAiLlmChatModel: '{{ .ReleaseAssistantAiLlmChatModel }}'
-ReleaseAssistantAiLlmBaseUrl: '{{ .ReleaseAssistantAiLlmBaseUrl }}'
-ReleaseAssistantOidcIssuerUri: '{{ .ReleaseAssistantOidcIssuerUri }}'
-ReleaseAssistantOidcJwkSetUri: '{{ .ReleaseAssistantOidcJwkSetUri }}'
+AgentStudioLlmServiceProviderConfig: |-
+{{ .AgentStudioLlmServiceProviderConfig | trim | indent 2}}
+AgentStudioLlmServiceSystemModelAliasMappings: |-
+{{ .AgentStudioLlmServiceSystemModelAliasMappings | trim | indent 2}}
+AgentStudioLlmServiceAccountId: '{{ .AgentStudioLlmServiceAccountId }}'
+AgentStudioLlmServiceIssuerPattern: '{{ .AgentStudioLlmServiceIssuerPattern }}'
+AgentStudioAiLlmChatModel: '{{ .AgentStudioAiLlmChatModel }}'
+AgentStudioAiLlmBaseUrl: '{{ .AgentStudioAiLlmBaseUrl }}'
+AgentStudioOidcIssuerUri: '{{ .AgentStudioOidcIssuerUri }}'
+AgentStudioOidcJwkSetUri: '{{ .AgentStudioOidcJwkSetUri }}'
 RemoteRunnerReleaseUrl: '{{ .RemoteRunnerReleaseUrl }}'
 RemoteRunnerToken: '{{ .RemoteRunnerToken }}'
 RemoteRunnerUserEmail: '{{ .RemoteRunnerUserEmail }}'

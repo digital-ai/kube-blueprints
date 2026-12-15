@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Source of the XL CLI installer blueprints (`xl-infra`, `xl-op`) that install/upgrade Digital.ai Deploy, Release (+ Release AI Assistant, LLM Service, Release Runner) and supporting operators (CloudNativePG, RabbitMQ, ingress-nginx) on Kubernetes. Packaged as `xl-op-blueprints-<version>.zip` consumed by `xl-cli`. See `README.md` for details.
+Source of the XL CLI installer blueprints (`xl-infra`, `xl-op`) that install/upgrade Digital.ai Deploy, Release (+ Digital.ai Agent Studio, LLM Service, Release Runner) and supporting operators (CloudNativePG, RabbitMQ, ingress-nginx) on Kubernetes. Packaged as `xl-op-blueprints-<version>.zip` consumed by `xl-cli`. See `README.md` for details.
 
 ## Layout
 

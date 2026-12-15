@@ -65,9 +65,9 @@ spec:
     enabled: {{ not (eq .OidcConfigType "no-oidc") }}
 {{ .ExternalOidcConf | indent 4 }}
   ai:
-    {{- if and .ReleaseAssistantInstall }}
+    {{- if and .AgentStudioInstall }}
     enabled: true
-    assistantUrl: "{{ .ReleaseAssistantUrl }}"
+    assistantUrl: "{{ .AgentStudioUrl }}"
     {{- else }}
     enabled: false
     assistantUrl: ""
@@ -327,58 +327,58 @@ spec:
         {{- /* registry name defined in global section */}}
         repository: {{ .RepositoryNameRelease }}/os-shell
     {{- end }}
-  release-assistant-helm-chart:
-    {{- if eq .ReleaseAssistantInstall true }}
+  dai-agent-studio-helm-chart:
+    {{- if eq .AgentStudioInstall true }}
     install: true
     image:
-      repository: "{{ .RepositoryNameReleaseAssistant }}/{{ .ImageNameReleaseAssistant }}"
-      tag: "{{ .ImageTagReleaseAssistant }}"
+      repository: "{{ .RepositoryNameAgentStudio }}/{{ .ImageNameAgentStudio }}"
+      tag: "{{ .ImageTagAgentStudio }}"
     config:
       db:
         {{- if eq .PostgresqlType "operator" }}
-        urlSuffix: "postgresql://dai-xlr-postgres-rw:5432/dai-assistant-db"
-        username: "dai-assistant"
-        password: "dai-assistant"
+        urlSuffix: "postgresql://dai-xlr-postgres-rw:5432/dai-agent-studio-db"
+        username: "dai-agent-studio"
+        password: "dai-agent-studio"
         {{- else if eq .PostgresqlType "chart" }}
-        urlSuffix: "postgresql://{{ $releaseName }}-postgresql:5432/dai-assistant-db"
-        username: "dai-assistant"
-        password: "dai-assistant"
+        urlSuffix: "postgresql://{{ $releaseName }}-postgresql:5432/dai-agent-studio-db"
+        username: "dai-agent-studio"
+        password: "dai-agent-studio"
         {{- else if eq .PostgresqlType "external" }}
-        urlSuffix: "{{ regexReplaceAll "^jdbc:" .PostgresqlExternalConfigReleaseAssistantUrl "" }}"
-        username: "{{ .PostgresqlExternalConfigReleaseAssistantUsername }}"
-        password: "{{ .PostgresqlExternalConfigReleaseAssistantPassword }}"
+        urlSuffix: "{{ regexReplaceAll "^jdbc:" .PostgresqlExternalConfigAgentStudioUrl "" }}"
+        username: "{{ .PostgresqlExternalConfigAgentStudioUsername }}"
+        password: "{{ .PostgresqlExternalConfigAgentStudioPassword }}"
         {{- end }}
       release:
-        baseUrl: "{{ .ReleaseAssistantReleaseBaseUrl }}"
+        baseUrl: "{{ .AgentStudioReleaseBaseUrl }}"
       releaseMcp:
-        baseUrl: "{{ .ReleaseAssistantReleaseMcpBaseUrl }}"
+        baseUrl: "{{ .AgentStudioReleaseMcpBaseUrl }}"
       oidc:
-        issuerUri: "{{ .ReleaseAssistantOidcIssuerUri }}"
-        jwkSetUri: "{{ .ReleaseAssistantOidcJwkSetUri }}"
-        clientId: "{{ .ReleaseAssistantOauth2TokenClientId }}"
-        clientSecret: "{{ .ReleaseAssistantOauth2TokenClientSecret }}"
-      accountId: "{{ .ReleaseAssistantAccountId }}"
+        issuerUri: "{{ .AgentStudioOidcIssuerUri }}"
+        jwkSetUri: "{{ .AgentStudioOidcJwkSetUri }}"
+        clientId: "{{ .AgentStudioOauth2TokenClientId }}"
+        clientSecret: "{{ .AgentStudioOauth2TokenClientSecret }}"
+      accountId: "{{ .AgentStudioAccountId }}"
       aiLlm:
-        {{- if eq .ReleaseAssistantLlmServiceOnPrem true }}
+        {{- if eq .AgentStudioLlmServiceOnPrem true }}
         baseUrl: "http://{{ $releaseName }}-llm-service:9000/llm"
         {{- else }}
-        baseUrl: "{{ .ReleaseAssistantAiLlmBaseUrl }}"
+        baseUrl: "{{ .AgentStudioAiLlmBaseUrl }}"
         {{- end }}
-        chatModel: "{{ .ReleaseAssistantAiLlmChatModel }}"
+        chatModel: "{{ .AgentStudioAiLlmChatModel }}"
         customHeaders:
           X-Digitalai-AppName: "devops/release-ai-assistant"
     ingress:
-      {{- if eq .ReleaseAssistantIngressEnabled true }}
+      {{- if eq .AgentStudioIngressEnabled true }}
       enabled: true
-      hostname: "{{ .ReleaseAssistantIngressHostname }}"
-      ingressClassName: "{{ .ReleaseAssistantIngressClassName }}"
+      hostname: "{{ .AgentStudioIngressHostname }}"
+      ingressClassName: "{{ .AgentStudioIngressClassName }}"
       tls:
-        enabled: {{ .ReleaseAssistantIngressTlsEnabled }}
+        enabled: {{ .AgentStudioIngressTlsEnabled }}
       {{- else }}
       enabled: false
       {{- end }}
     llm-service-helm-chart:
-      {{- if eq .ReleaseAssistantLlmServiceOnPrem true }}
+      {{- if eq .AgentStudioLlmServiceOnPrem true }}
       install: true
       image:
         repository: "{{ .RepositoryNameLlmService }}/{{ .ImageNameLlmService }}"
@@ -409,13 +409,13 @@ spec:
           password: "{{ .PostgresqlExternalConfigLlmServicePassword }}"
           {{- end }}
         auth:
-          accountId: "{{ .ReleaseAssistantLlmServiceAccountId }}"
-          issuerPattern: "{{ .ReleaseAssistantLlmServiceIssuerPattern }}"
+          accountId: "{{ .AgentStudioLlmServiceAccountId }}"
+          issuerPattern: "{{ .AgentStudioLlmServiceIssuerPattern }}"
         provider:
           config: |-
-{{ .ReleaseAssistantLlmServiceProviderConfig | trim | indent 12 }}
+{{ .AgentStudioLlmServiceProviderConfig | trim | indent 12 }}
           systemModelAliasMappings: |-
-{{ .ReleaseAssistantLlmServiceSystemModelAliasMappings | trim | indent 12 }}
+{{ .AgentStudioLlmServiceSystemModelAliasMappings | trim | indent 12 }}
       {{- else }}
       install: false
       {{- end }}

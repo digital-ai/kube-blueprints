@@ -34,12 +34,12 @@ The build pipeline packages everything into a single
   memory requests and limits.
 - License source: auto-generated evaluation, file, editor, or default internal
   repository keystore.
-- **Release AI Assistant** and embedded **LLM Service** as optional
+- **Digital.ai Agent Studio** and embedded **LLM Service** as optional
   subcharts of the Release operator — see the dedicated section below.
 
 ---
 
-## Release AI Assistant & LLM Service
+## Digital.ai Agent Studio & LLM Service
 
 The blueprint optionally deploys the AI stack alongside Digital.ai Release. Two
 Helm subcharts are wired into the `dai-release` CR template
@@ -47,13 +47,13 @@ Helm subcharts are wired into the `dai-release` CR template
 
 | Subchart                  | Image (repo/tag set by `RepositoryName*`/`ImageTag*` in `xl-op/override-defaults.yaml`) | Purpose                                                                 |
 | ------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------- |
-| `release-assistant-helm-chart` | `xebialabsunsupported/dai-release-assistant` (`ImageTagReleaseAssistant`) | Release AI Assistant                                                      |
+| `dai-agent-studio-helm-chart` | `xebialabsunsupported/dai-agent-studio` (`ImageTagAgentStudio`) | Digital.ai Agent Studio                                                      |
 | `llm-service-helm-chart`  | `xebialabsunsupported/llm-service-api` (`ImageTagLlmService`, + `llm-service-dbinit`) | Embedded LLM provider (OpenAI / Anthropic / …) with configurable JSON   |
 
-When the Assistant or LLM Service is installed, the blueprint automatically
+When the Agent Studio or LLM Service is installed, the blueprint automatically
 provisions two databases on the target PostgreSQL instance:
 
-- `dai-assistant-db` (user `dai-assistant`)
+- `dai-agent-studio-db` (user `dai-agent-studio`)
 - `dai-llm-db` (user `dai-llm`)
 
 This is handled by `502-postgresql-init-secret.yaml` and
@@ -63,44 +63,44 @@ PostgreSQL source can be:
 - `chart` — the in-cluster PostgreSQL subchart,
 - `operator` — CloudNativePG (`dai-xlr-postgres-rw`),
 - `external` — an external PostgreSQL, configured via
-  `PostgresqlExternalConfigReleaseAssistantUrl / Username / Password` and
+  `PostgresqlExternalConfigAgentStudioUrl / Username / Password` and
   `PostgresqlExternalConfigLlmServiceUrl / Username / Password`.
 
-### Use Case 1 — Fresh k8s install of Release + Assistant + LLM (operator)
+### Use Case 1 — Fresh k8s install of Release + Agent Studio + LLM (operator)
 
 A new installation on Kubernetes via the operator, including Release, Release
-Assistant, and the embedded LLM Service in a single deploy.
+Agent Studio, and the embedded LLM Service in a single deploy.
 
 Flow:
 
 - `ProcessType = install`
 - `ServerType = dai-release`
-- `ReleaseAssistantInstall = true`
-- `ReleaseAssistantLlmServiceInstall = on-prem`
-- Optional ingress for the Assistant (`ReleaseAssistantIngressEnabled = true`,
-  `ReleaseAssistantIngressHostname`, `ReleaseAssistantIngressTlsEnabled`,
-  `ReleaseAssistantIngressClassName`).
-- OIDC for the Assistant: `ReleaseAssistantOidcIssuerUri`,
-  `ReleaseAssistantOidcJwkSetUri`, `ReleaseAssistantOauth2TokenClientId`,
-  `ReleaseAssistantOauth2TokenClientSecret`.
-- LLM provider configuration via `ReleaseAssistantLlmServiceProviderConfig`
+- `AgentStudioInstall = true`
+- `AgentStudioLlmServiceInstall = on-prem`
+- Optional ingress for the Agent Studio (`AgentStudioIngressEnabled = true`,
+  `AgentStudioIngressHostname`, `AgentStudioIngressTlsEnabled`,
+  `AgentStudioIngressClassName`).
+- OIDC for the Agent Studio: `AgentStudioOidcIssuerUri`,
+  `AgentStudioOidcJwkSetUri`, `AgentStudioOauth2TokenClientId`,
+  `AgentStudioOauth2TokenClientSecret`.
+- LLM provider configuration via `AgentStudioLlmServiceProviderConfig`
   (JSON, e.g. Anthropic, OpenAI) and optional
-  `ReleaseAssistantLlmServiceSystemModelAliasMappings`.
+  `AgentStudioLlmServiceSystemModelAliasMappings`.
 
-### Use Case 2 — Upgrade existing k8s Release (operator) to include Assistant + LLM
+### Use Case 2 — Upgrade existing k8s Release (operator) to include Agent Studio + LLM
 
 An existing `dai-release` installation managed by the operator is upgraded and
-the `release-assistant-helm-chart` and `llm-service-helm-chart` subcharts are
+the `dai-agent-studio-helm-chart` and `llm-service-helm-chart` subcharts are
 added to the same Release CR.
 
 Flow:
 
 - `ProcessType = upgrade` (set in `xl-infra`).
-- `ReleaseAssistantInstall = true`.
-- `ReleaseAssistantLlmServiceInstall = on-prem` (optional — if `external`, supply an
-  external LLM base URL via `ReleaseAssistantAiLlmBaseUrl`).
+- `AgentStudioInstall = true`.
+- `AgentStudioLlmServiceInstall = on-prem` (optional — if `external`, supply an
+  external LLM base URL via `AgentStudioAiLlmBaseUrl`).
 - Reuses the existing PostgreSQL instance (`chart`, `operator`, or `external`).
-  The `dai-assistant-db` and `dai-llm-db` databases are created automatically
+  The `dai-agent-studio-db` and `dai-llm-db` databases are created automatically
   during the upgrade.
 
 ### Release Runner Setup
@@ -138,7 +138,7 @@ Runner setup includes:
 │   ├── override-defaults.yaml                   #   pinned image / chart tags
 │   └── digitalai/
 │       ├── dai-deploy/kubernetes-generic/       # Deploy CR + helpers + templates
-│       ├── dai-release/kubernetes-generic/      # Release CR (incl. assistant + llm) + templates
+│       ├── dai-release/kubernetes-generic/      # Release CR (incl. agent-studio + llm) + templates
 │       ├── dai-release-runner/                  # Release Runner install + SCC
 │       ├── postgresql-operator/                 # CloudNativePG operator + cluster
 │       └── rabbitmq-operator/                  # RabbitMQ Cluster operator
@@ -182,7 +182,7 @@ values:
 ```mermaid
 graph TD
     XLInfra["xl-infra blueprint<br/>(K8s setup, namespace, ingress)"]
-    XLOp["xl-op blueprint<br/>(images, license, replicas, OIDC, SSL, assistant, llm)"]
+    XLOp["xl-op blueprint<br/>(images, license, replicas, OIDC, SSL, agent-studio, llm)"]
     Deploy["dai-deploy<br/>(kubernetes-generic)"]
     Release["dai-release<br/>(kubernetes-generic)"]
     Runner["dai-release-runner"]
@@ -376,7 +376,7 @@ failure.
 
 - The base version lives in `gradle.properties` (`version=27.1.0`).
 - Image / chart tag pins live in `xl-op/override-defaults.yaml` (Deploy,
-  Release, Release AI Assistant, LLM Service, CloudNativePG, RabbitMQ).
+  Release, Digital.ai Agent Studio, LLM Service, CloudNativePG, RabbitMQ).
 - CI uses the version reported by `Jenkinsfile#getCurrentVersion()` (currently
   `27.1.0`) and suffixes it with the branch name to produce a per-branch
   release identifier.

@@ -1111,40 +1111,40 @@ spec:
           password: |-
             <xlr-report-password>
           maxPoolSize: 10
-    - name: PostgresqlExternalConfigReleaseAssistantUrl
+    - name: PostgresqlExternalConfigAgentStudioUrl
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      prompt: "Provide Release AI Assistant external DB JDBC URL:"
-      promptIf: !expr "ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade') && ReleaseAssistantInstall && (PostgresqlType == 'external')"
-      description: JDBC URL for Release AI Assistant database. Use JDBC format (for example jdbc:postgresql://db-host:5432/dai-assistant-db).
-      default: jdbc:postgresql://<assistant-db-host>:5432/<assistant-database-name>
-    - name: PostgresqlExternalConfigReleaseAssistantUsername
+      prompt: "Provide Digital.ai Agent Studio external DB JDBC URL:"
+      promptIf: !expr "ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade') && AgentStudioInstall && (PostgresqlType == 'external')"
+      description: JDBC URL for Digital.ai Agent Studio database. Use JDBC format (for example jdbc:postgresql://db-host:5432/dai-agent-studio-db).
+      default: jdbc:postgresql://<agent-studio-db-host>:5432/<agent-studio-database-name>
+    - name: PostgresqlExternalConfigAgentStudioUsername
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      prompt: "Provide Release AI Assistant external DB username:"
-      promptIf: !expr "ServerType == 'dai-Assistant' && (ProcessType == 'install' || ProcessType == 'upgrade') && (PostgresqlType == 'external')"
-      description: Username for Release AI Assistant database connection.
-      default: <assistant-username>
-    - name: PostgresqlExternalConfigReleaseAssistantPassword
+      prompt: "Provide Digital.ai Agent Studio external DB username:"
+      promptIf: !expr "ServerType == 'dai-agent-studio' && (ProcessType == 'install' || ProcessType == 'upgrade') && (PostgresqlType == 'external')"
+      description: Username for Digital.ai Agent Studio database connection.
+      default: <agent-studio-username>
+    - name: PostgresqlExternalConfigAgentStudioPassword
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      prompt: "Provide Release AI Assistant external DB password:"
+      prompt: "Provide Digital.ai Agent Studio external DB password:"
       promptIf: !expr "ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade') && (PostgresqlType == 'external')"
-      description: Password for Release AI Assistant database connection.
-      default: <assistant-password>
+      description: Password for Digital.ai Agent Studio database connection.
+      default: <agent-studio-password>
     - name: PostgresqlExternalConfigLlmServiceUrl
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
       prompt: "Provide LLM Service external DB JDBC URL:"
-      promptIf: !expr "ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade') && ReleaseAssistantInstall && ReleaseAssistantLlmServiceOnPrem && (PostgresqlType == 'external')"
+      promptIf: !expr "ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade') && AgentStudioInstall && AgentStudioLlmServiceOnPrem && (PostgresqlType == 'external')"
       description: JDBC URL for LLM Service database. Use JDBC format (for example jdbc:postgresql://db-host:5432/dai-llm-db).
       default: jdbc:postgresql://<llm-db-host>:5432/<llm-database-name>
     - name: PostgresqlExternalConfigLlmServiceUsername
@@ -1153,7 +1153,7 @@ spec:
       ignoreIfSkipped: true
       overrideDefault: true
       prompt: "Provide LLM Service external DB username:"
-      promptIf: !expr "ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade') && ReleaseAssistantInstall && ReleaseAssistantLlmServiceOnPrem && (PostgresqlType == 'external')"
+      promptIf: !expr "ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade') && AgentStudioInstall && AgentStudioLlmServiceOnPrem && (PostgresqlType == 'external')"
       description: Username for LLM Service database connection.
       default: <llm-username>
     - name: PostgresqlExternalConfigLlmServicePassword
@@ -1162,7 +1162,7 @@ spec:
       ignoreIfSkipped: true
       overrideDefault: true
       prompt: "Provide LLM Service external DB password:"
-      promptIf: !expr "ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade') && ReleaseAssistantInstall && ReleaseAssistantLlmServiceOnPrem && (PostgresqlType == 'external')"
+      promptIf: !expr "ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade') && AgentStudioInstall && AgentStudioLlmServiceOnPrem && (PostgresqlType == 'external')"
       description: Password for LLM Service database connection.
       default: <llm-password>
     - name: PostgresqlExternalConfigDeploy
@@ -1357,22 +1357,22 @@ spec:
       promptIf: !expr false
       description: Existing custom resource YAML loaded from the cluster during operator-to-operator upgrade.
       default: !expr "ProcessType == 'upgrade' && UpgradeType == 'operatorToOperator' && ServerType != 'dai-release-runner' ? k8sResourceYaml(Namespace, CrdName, CrName) : ''"
-    - name: ReleaseAssistantEnabledOnCr
+    - name: AgentStudioEnabledOnCr
       type: Confirm
-      prompt: "Enable Release AI Assistant:"
+      prompt: "Enable Digital.ai Agent Studio:"
       saveInXlvals: true
       ignoreIfSkipped: true
       promptIf: !expr false
-      description: Whether Release AI Assistant is enabled in the existing Release CR.
-      default: !expr "ProcessType == 'upgrade' && ServerType == 'dai-release' ? (yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.install', true) == true || yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.install', true) == 'true') : false"
-    - name: ReleaseAssistantLlmServiceEnabledOnCr
+      description: Whether Digital.ai Agent Studio is enabled in the existing Release CR.
+      default: !expr "ProcessType == 'upgrade' && ServerType == 'dai-release' ? (yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.install', true) == true || yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.install', true) == 'true') : false"
+    - name: AgentStudioLlmServiceEnabledOnCr
       type: Confirm
       prompt: "Enable LLM Service:"
       saveInXlvals: true
       ignoreIfSkipped: true
       promptIf: !expr false
       description: Whether LLM Service is enabled in the existing Release CR.
-      default: !expr "ProcessType == 'upgrade' && ServerType == 'dai-release' ? (yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.llm-service-helm-chart.install', true) == true || yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.llm-service-helm-chart.install', true) == 'true') : false"
+      default: !expr "ProcessType == 'upgrade' && ServerType == 'dai-release' ? (yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.llm-service-helm-chart.install', true) == true || yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.llm-service-helm-chart.install', true) == 'true') : false"
     - name: PreserveCrValuesDeploy
       type: Editor
       prompt: "Edit list of custom resource keys that will migrate to the new Deploy CR:"
@@ -1696,38 +1696,38 @@ spec:
         .spec.ai.assistantUrl:
           condition: .spec.ai.enabled == true
           expression: .
-        .spec.release-assistant-helm-chart.ingress.enabled:
-          condition: .spec.release-assistant-helm-chart.ingress.enabled == true
+        .spec.dai-agent-studio-helm-chart.ingress.enabled:
+          condition: .spec.dai-agent-studio-helm-chart.ingress.enabled == true
           expression: .
-        .spec.release-assistant-helm-chart.ingress.hostname:
-          condition: .spec.release-assistant-helm-chart.ingress.enabled == true
+        .spec.dai-agent-studio-helm-chart.ingress.hostname:
+          condition: .spec.dai-agent-studio-helm-chart.ingress.enabled == true
           expression: .
-        .spec.release-assistant-helm-chart.ingress.tls.enabled:
-          condition: .spec.release-assistant-helm-chart.ingress.tls.enabled == true
+        .spec.dai-agent-studio-helm-chart.ingress.tls.enabled:
+          condition: .spec.dai-agent-studio-helm-chart.ingress.tls.enabled == true
           expression: .
-        .spec.release-assistant-helm-chart.ingress.ingressClassName:
-          condition: .spec.release-assistant-helm-chart.ingress.enabled == true
+        .spec.dai-agent-studio-helm-chart.ingress.ingressClassName:
+          condition: .spec.dai-agent-studio-helm-chart.ingress.enabled == true
           expression: .
-        .spec.release-assistant-helm-chart.config.release.baseUrl:
-          condition: .spec.release-assistant-helm-chart.install == true
+        .spec.dai-agent-studio-helm-chart.config.release.baseUrl:
+          condition: .spec.dai-agent-studio-helm-chart.install == true
           expression: .
-        .spec.release-assistant-helm-chart.config.releaseMcp.baseUrl:
-          condition: .spec.release-assistant-helm-chart.install == true
+        .spec.dai-agent-studio-helm-chart.config.releaseMcp.baseUrl:
+          condition: .spec.dai-agent-studio-helm-chart.install == true
           expression: .
-        .spec.release-assistant-helm-chart.config.accountId:
-          condition: .spec.release-assistant-helm-chart.install == true
+        .spec.dai-agent-studio-helm-chart.config.accountId:
+          condition: .spec.dai-agent-studio-helm-chart.install == true
           expression: .
-        .spec.release-assistant-helm-chart.config.oidc.clientId:
-          condition: .spec.release-assistant-helm-chart.install == true
+        .spec.dai-agent-studio-helm-chart.config.oidc.clientId:
+          condition: .spec.dai-agent-studio-helm-chart.install == true
           expression: .
-        .spec.release-assistant-helm-chart.config.oidc.clientSecret:
-          condition: .spec.release-assistant-helm-chart.install == true
+        .spec.dai-agent-studio-helm-chart.config.oidc.clientSecret:
+          condition: .spec.dai-agent-studio-helm-chart.install == true
           expression: .
-        .spec.release-assistant-helm-chart.config.oidc.issuerUri:
-          condition: .spec.release-assistant-helm-chart.install == true
+        .spec.dai-agent-studio-helm-chart.config.oidc.issuerUri:
+          condition: .spec.dai-agent-studio-helm-chart.install == true
           expression: .
-        .spec.release-assistant-helm-chart.config.oidc.jwkSetUri:
-          condition: .spec.release-assistant-helm-chart.install == true
+        .spec.dai-agent-studio-helm-chart.config.oidc.jwkSetUri:
+          condition: .spec.dai-agent-studio-helm-chart.install == true
           expression: .
         .spec.external.db:
           0.0:
@@ -1964,180 +1964,180 @@ spec:
       ignoreIfSkipped: true
       overrideDefault: true
       description: Release Runner Helm Chart local filesystem path or URL to the Release Runner Helm Chart package.
-    - name: ReleaseAssistantUpgrade
+    - name: AgentStudioUpgrade
       type: Select
       options:
-        - label: Upgrade existing Release AI Assistant configuration
+        - label: Upgrade existing Digital.ai Agent Studio configuration
           value: existing
-        - label: Remove Release AI Assistant
+        - label: Remove Digital.ai Agent Studio
           value: remove
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      prompt: "Upgrade Release AI Assistant or uninstall it:"
-      promptIf: !expr ServerType == 'dai-release' && ProcessType == "upgrade" && ReleaseAssistantEnabledOnCr
+      prompt: "Upgrade Digital.ai Agent Studio or uninstall it:"
+      promptIf: !expr ServerType == 'dai-release' && ProcessType == "upgrade" && AgentStudioEnabledOnCr
       description: |
-        Provide the type of the Release AI Assistant upgrade. Based on the type, you will be providing the Release AI Assistant configuration
-        or using the Release AI Assistant configuration.
+        Provide the type of the Digital.ai Agent Studio upgrade. Based on the type, you will be providing the Digital.ai Agent Studio configuration
+        or using the Digital.ai Agent Studio configuration.
       default: existing
-    - name: ReleaseAssistantInstall
+    - name: AgentStudioInstall
       type: Confirm
-      default: !expr "ProcessType == 'upgrade' ? (ReleaseAssistantUpgrade == 'remove' ? false : ReleaseAssistantEnabledOnCr) : false"
+      default: !expr "ProcessType == 'upgrade' ? (AgentStudioUpgrade == 'remove' ? false : AgentStudioEnabledOnCr) : false"
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantEnabledOnCr))
-      prompt: "Install Release AI Assistant:"
+      promptIf: !expr ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioEnabledOnCr))
+      prompt: "Install Digital.ai Agent Studio:"
       description: |
-        Type yes to install Release AI Assistant in the same namespace using Release operator.
-        Type no to skip the Release AI Assistant installation.
-    - name: RepositoryNameReleaseAssistant
+        Type yes to install Digital.ai Agent Studio in the same namespace using Release operator.
+        Type no to skip the Digital.ai Agent Studio installation.
+    - name: RepositoryNameAgentStudio
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade')
-      prompt: "Enter the Release AI Assistant image repository name:"
-      description: Release AI Assistant container image repository name used by the Assistant.
-    - name: ImageNameReleaseAssistant
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade')
+      prompt: "Enter the Digital.ai Agent Studio image repository name:"
+      description: Digital.ai Agent Studio container image repository name used by the Agent Studio.
+    - name: ImageNameAgentStudio
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade')
-      prompt: "Enter the Release AI Assistant image name (eg: <imageName> from <repositoryName>/<imageName>:<tagName>):"
-      description: Release AI Assistant container image name used by the Assistant.
-      default: dai-release-assistant
-    - name: ImageTagReleaseAssistant
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade')
+      prompt: "Enter the Digital.ai Agent Studio image name (eg: <imageName> from <repositoryName>/<imageName>:<tagName>):"
+      description: Digital.ai Agent Studio container image name used by the Agent Studio.
+      default: dai-agent-studio
+    - name: ImageTagAgentStudio
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade')
-      prompt: "Enter the Release AI Assistant image tag:"
-      description: Release AI Assistant container image tag used by the Assistant.
-    - name: ReleaseAssistantIngressEnabled
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade')
+      prompt: "Enter the Digital.ai Agent Studio image tag:"
+      description: Digital.ai Agent Studio container image tag used by the Agent Studio.
+    - name: AgentStudioIngressEnabled
       type: Confirm
       default: false
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantEnabledOnCr))
-      prompt: "Enable ingress for Release AI Assistant:"
-      description: Type yes to expose Release AI Assistant through ingress.
-    - name: ReleaseAssistantIngressHostname
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioEnabledOnCr))
+      prompt: "Enable ingress for Digital.ai Agent Studio:"
+      description: Type yes to expose Digital.ai Agent Studio through ingress.
+    - name: AgentStudioIngressHostname
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ReleaseAssistantIngressEnabled && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantEnabledOnCr))
-      prompt: "Provide ingress hostname for Release AI Assistant:"
-      description: DNS hostname to use for Release AI Assistant ingress.
-      default: release-assistant.local
-      validate: !expr "regex('^[-a-zA-Z0-9@:%._\\+~#=]{2,256}\\.[a-z]{2,6}$', ReleaseAssistantIngressHostname)"
-    - name: ReleaseAssistantIngressTlsEnabled
+      promptIf: !expr AgentStudioInstall && AgentStudioIngressEnabled && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioEnabledOnCr))
+      prompt: "Provide ingress hostname for Digital.ai Agent Studio:"
+      description: DNS hostname to use for Digital.ai Agent Studio ingress.
+      default: dai-agent-studio.local
+      validate: !expr "regex('^[-a-zA-Z0-9@:%._\\+~#=]{2,256}\\.[a-z]{2,6}$', AgentStudioIngressHostname)"
+    - name: AgentStudioIngressTlsEnabled
       type: Confirm
       default: false
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ReleaseAssistantIngressEnabled && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantEnabledOnCr))
-      prompt: "Enable TLS for Release AI Assistant ingress:"
-      description: Type yes to configure TLS on Release AI Assistant ingress.
-    - name: ReleaseAssistantIngressClassName
+      promptIf: !expr AgentStudioInstall && AgentStudioIngressEnabled && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioEnabledOnCr))
+      prompt: "Enable TLS for Digital.ai Agent Studio ingress:"
+      description: Type yes to configure TLS on Digital.ai Agent Studio ingress.
+    - name: AgentStudioIngressClassName
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ReleaseAssistantIngressEnabled && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantEnabledOnCr))
-      prompt: "Provide ingress class name for Release AI Assistant (optional):"
-      description: Optional ingress class name for Release AI Assistant ingress resource.
+      promptIf: !expr AgentStudioInstall && AgentStudioIngressEnabled && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioEnabledOnCr))
+      prompt: "Provide ingress class name for Digital.ai Agent Studio (optional):"
+      description: Optional ingress class name for Digital.ai Agent Studio ingress resource.
       default: ""
       allowEmpty: true
-    - name: ReleaseAssistantUrl
+    - name: AgentStudioUrl
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantEnabledOnCr))
-      prompt: "Enter public Release AI Assistant URL:"
-      description: Assistant URL set in Release CR (.spec.ai.assistantUrl). If empty and Release AI Assistant is installed, chart defaults to in-cluster service URL.
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioEnabledOnCr))
+      prompt: "Enter public Digital.ai Agent Studio URL:"
+      description: Agent Studio URL set in Release CR (.spec.ai.assistantUrl). If empty and Digital.ai Agent Studio is installed, chart defaults to in-cluster service URL.
       default: ""
       allowEmpty: true
-      validate: !expr "regex('^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$', ReleaseAssistantUrl)"
-    - name: ReleaseAssistantReleaseBaseUrl
+      validate: !expr "regex('^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$', AgentStudioUrl)"
+    - name: AgentStudioReleaseBaseUrl
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantEnabledOnCr))
-      prompt: "Enter Digital.ai Release base public URL for Release AI Assistant:"
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioEnabledOnCr))
+      prompt: "Enter Digital.ai Release base public URL for Digital.ai Agent Studio:"
       default: ""
-      description: Digital.ai Release server base URL used by Release AI Assistant.
-      validate: !expr "regex('^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$', ReleaseAssistantReleaseBaseUrl)"
-    - name: ReleaseAssistantReleaseMcpBaseUrl
+      description: Digital.ai Release server base URL used by Digital.ai Agent Studio.
+      validate: !expr "regex('^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$', AgentStudioReleaseBaseUrl)"
+    - name: AgentStudioReleaseMcpBaseUrl
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantEnabledOnCr))
-      prompt: "Enter Release MCP base URL for Release AI Assistant:"
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioEnabledOnCr))
+      prompt: "Enter Release MCP base URL for Digital.ai Agent Studio:"
       default: !expr "'http://' + CrName + '-digitalai-release.' + Namespace"
-      description: Release MCP base URL used by Release AI Assistant configuration.
-      validate: !expr "regex('^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$', ReleaseAssistantReleaseMcpBaseUrl)"
-    - name: ReleaseAssistantAccountId
+      description: Release MCP base URL used by Digital.ai Agent Studio configuration.
+      validate: !expr "regex('^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$', AgentStudioReleaseMcpBaseUrl)"
+    - name: AgentStudioAccountId
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr "ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && (!ReleaseAssistantEnabledOnCr || yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.config.accountId', true) == '')))"
-      prompt: "Enter account ID for Release AI Assistant:"
-      description: Account ID used by Release AI Assistant as DAI_ACCOUNT_ID.
+      promptIf: !expr "AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && (!AgentStudioEnabledOnCr || yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.config.accountId', true) == '')))"
+      prompt: "Enter account ID for Digital.ai Agent Studio:"
+      description: Account ID used by Digital.ai Agent Studio as DAI_ACCOUNT_ID.
       allowEmpty: false
-      default: !expr "ProcessType == 'upgrade' && ReleaseAssistantEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.config.accountId', true) : ''"
-    - name: ReleaseAssistantOauth2TokenClientId
+      default: !expr "ProcessType == 'upgrade' && AgentStudioEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.config.accountId', true) : ''"
+    - name: AgentStudioOauth2TokenClientId
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantEnabledOnCr))
-      prompt: "Enter OAuth2 token client ID for Release AI Assistant:"
-      description: OAuth2 client ID used by Release AI Assistant token-auth-server registration.
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioEnabledOnCr))
+      prompt: "Enter OAuth2 token client ID for Digital.ai Agent Studio:"
+      description: OAuth2 client ID used by Digital.ai Agent Studio token-auth-server registration.
       allowEmpty: false
-      default: !expr "ProcessType == 'upgrade' && ServerType == 'dai-release' && ReleaseAssistantEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.config.oidc.clientId') : (OidcConfigType == 'external' || OidcConfigType == 'identity-service' ? yamlPath(ExternalOidcConf, 'clientId') : yamlPath(CurrentCrYaml, 'spec.oidc.clientId', true))"
-    - name: ReleaseAssistantOauth2TokenClientSecret
+      default: !expr "ProcessType == 'upgrade' && ServerType == 'dai-release' && AgentStudioEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.config.oidc.clientId') : (OidcConfigType == 'external' || OidcConfigType == 'identity-service' ? yamlPath(ExternalOidcConf, 'clientId') : yamlPath(CurrentCrYaml, 'spec.oidc.clientId', true))"
+    - name: AgentStudioOauth2TokenClientSecret
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantEnabledOnCr))
-      prompt: "Enter OAuth2 token client secret for Release AI Assistant:"
-      description: OAuth2 client secret used by Release AI Assistant token-auth-server registration.
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioEnabledOnCr))
+      prompt: "Enter OAuth2 token client secret for Digital.ai Agent Studio:"
+      description: OAuth2 client secret used by Digital.ai Agent Studio token-auth-server registration.
       allowEmpty: false
-      default: !expr "ProcessType == 'upgrade' && ServerType == 'dai-release' && ReleaseAssistantEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.config.oidc.clientSecret') : (OidcConfigType == 'external' || OidcConfigType == 'identity-service' ? yamlPath(ExternalOidcConf, 'clientSecret') : yamlPath(CurrentCrYaml, 'spec.oidc.clientSecret', true))"
-    - name: ReleaseAssistantOidcIssuerUri
+      default: !expr "ProcessType == 'upgrade' && ServerType == 'dai-release' && AgentStudioEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.config.oidc.clientSecret') : (OidcConfigType == 'external' || OidcConfigType == 'identity-service' ? yamlPath(ExternalOidcConf, 'clientSecret') : yamlPath(CurrentCrYaml, 'spec.oidc.clientSecret', true))"
+    - name: AgentStudioOidcIssuerUri
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantEnabledOnCr))
-      prompt: "Enter OIDC issuer URI for Release AI Assistant:"
-      description: OIDC issuer URI used by Release AI Assistant JWT and OAuth2 client configuration.
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioEnabledOnCr))
+      prompt: "Enter OIDC issuer URI for Digital.ai Agent Studio:"
+      description: OIDC issuer URI used by Digital.ai Agent Studio JWT and OAuth2 client configuration.
       allowEmpty: false
-      default: !expr "ProcessType == 'upgrade' && ReleaseAssistantEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.config.oidc.issuerUri') : (OidcConfigType == 'external' || OidcConfigType == 'identity-service' ? yamlPath(ExternalOidcConf, 'issuer') : yamlPath(CurrentCrYaml, 'spec.oidc.issuer', true))"
-      validate: !expr "regex('^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$', ReleaseAssistantOidcIssuerUri)"
-    - name: ReleaseAssistantOidcJwkSetUri
+      default: !expr "ProcessType == 'upgrade' && AgentStudioEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.config.oidc.issuerUri') : (OidcConfigType == 'external' || OidcConfigType == 'identity-service' ? yamlPath(ExternalOidcConf, 'issuer') : yamlPath(CurrentCrYaml, 'spec.oidc.issuer', true))"
+      validate: !expr "regex('^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$', AgentStudioOidcIssuerUri)"
+    - name: AgentStudioOidcJwkSetUri
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantEnabledOnCr))
-      prompt: "Enter OIDC JWK Set URI for Release AI Assistant:"
-      description: OIDC JWK set URI used by Release AI Assistant JWT validation.
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioEnabledOnCr))
+      prompt: "Enter OIDC JWK Set URI for Digital.ai Agent Studio:"
+      description: OIDC JWK set URI used by Digital.ai Agent Studio JWT validation.
       allowEmpty: false
-      default: !expr "ProcessType == 'upgrade' && ReleaseAssistantEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.config.oidc.jwkSetUri') : (OidcConfigType == 'external' ? yamlPath(ExternalOidcConf, 'keyRetrievalUri') : (OidcConfigType == 'identity-service' ? (yamlPath(ExternalOidcConf, 'issuer') + '/protocol/openid-connect/certs') : (yamlPath(CurrentCrYaml, 'spec.oidc.issuer', true) + '/protocol/openid-connect/certs')))"
-      validate: !expr "regex('^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$', ReleaseAssistantOidcJwkSetUri)"
-    - name: ReleaseAssistantLlmServiceUpgrade
+      default: !expr "ProcessType == 'upgrade' && AgentStudioEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.config.oidc.jwkSetUri') : (OidcConfigType == 'external' ? yamlPath(ExternalOidcConf, 'keyRetrievalUri') : (OidcConfigType == 'identity-service' ? (yamlPath(ExternalOidcConf, 'issuer') + '/protocol/openid-connect/certs') : (yamlPath(CurrentCrYaml, 'spec.oidc.issuer', true) + '/protocol/openid-connect/certs')))"
+      validate: !expr "regex('^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$', AgentStudioOidcJwkSetUri)"
+    - name: AgentStudioLlmServiceUpgrade
       type: Select
       options:
         - label: Keep existing LLM Service configuration
@@ -2150,12 +2150,12 @@ spec:
       ignoreIfSkipped: true
       overrideDefault: true
       prompt: "Upgrade existing LLM Service or change the LLM Service type:"
-      promptIf: !expr ServerType == 'dai-release' && ProcessType == "upgrade" && ReleaseAssistantInstall && ReleaseAssistantEnabledOnCr
+      promptIf: !expr ServerType == 'dai-release' && ProcessType == "upgrade" && AgentStudioInstall && AgentStudioEnabledOnCr
       description: |
         Provide the type of the LLM Service for the upgrade. Use the existing LLM Service configuration, or switch to an
         external or an on-prem LLM Service.
       default: existing
-    - name: ReleaseAssistantLlmServiceInstall
+    - name: AgentStudioLlmServiceInstall
       type: Select
       options:
         - label: On-prem LLM Service
@@ -2166,62 +2166,62 @@ spec:
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantEnabledOnCr))
-      prompt: "Install LLM Service for Release AI Assistant:"
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioEnabledOnCr))
+      prompt: "Install LLM Service for Digital.ai Agent Studio:"
       description: Choose "On-prem LLM Service" to install the LLM Service as a subchart, or "External LLM Service" to use an externally hosted LLM API (you will provide its base URL).
-    - name: ReleaseAssistantLlmServiceOnPrem
+    - name: AgentStudioLlmServiceOnPrem
       type: Confirm
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
       promptIf: !expr false
       prompt: "Use on-prem LLM Service (auto-derived):"
-      description: Derived from ReleaseAssistantLlmServiceInstall on install (or when the assistant is newly added on upgrade) and from ReleaseAssistantLlmServiceUpgrade when the assistant already exists on upgrade.
-      default: !expr "ServerType == 'dai-release' && ReleaseAssistantInstall ? (ProcessType == 'install' || !ReleaseAssistantEnabledOnCr ? (ReleaseAssistantLlmServiceInstall == 'on-prem') : (ProcessType == 'upgrade' ? (ReleaseAssistantLlmServiceUpgrade == 'on-prem' || (ReleaseAssistantLlmServiceUpgrade == 'existing' && ReleaseAssistantLlmServiceEnabledOnCr)) : false)) : false"
-    - name: ReleaseAssistantLlmServiceReuseExisting
+      description: Derived from AgentStudioLlmServiceInstall on install (or when the agent-studio is newly added on upgrade) and from AgentStudioLlmServiceUpgrade when the agent-studio already exists on upgrade.
+      default: !expr "ServerType == 'dai-release' && AgentStudioInstall ? (ProcessType == 'install' || !AgentStudioEnabledOnCr ? (AgentStudioLlmServiceInstall == 'on-prem') : (ProcessType == 'upgrade' ? (AgentStudioLlmServiceUpgrade == 'on-prem' || (AgentStudioLlmServiceUpgrade == 'existing' && AgentStudioLlmServiceEnabledOnCr)) : false)) : false"
+    - name: AgentStudioLlmServiceReuseExisting
       type: Confirm
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
       promptIf: !expr false
       prompt: "Keep the existing LLM Service configuration (auto-derived):"
-      description: Derived from ReleaseAssistantLlmServiceUpgrade. True only when an on-prem LLM Service already exists on the CR and the upgrade keeps it as is, in which case its configuration is not prompted again.
-      default: !expr "ProcessType == 'upgrade' && ReleaseAssistantEnabledOnCr && ReleaseAssistantLlmServiceEnabledOnCr && ReleaseAssistantLlmServiceUpgrade == 'existing'"
+      description: Derived from AgentStudioLlmServiceUpgrade. True only when an on-prem LLM Service already exists on the CR and the upgrade keeps it as is, in which case its configuration is not prompted again.
+      default: !expr "ProcessType == 'upgrade' && AgentStudioEnabledOnCr && AgentStudioLlmServiceEnabledOnCr && AgentStudioLlmServiceUpgrade == 'existing'"
     - name: RepositoryNameLlmService
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ReleaseAssistantLlmServiceOnPrem && ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade')
-      prompt: "Enter the Release AI Assistant LLM Service image repository name:"
-      description: Release AI Assistant LLM Service container image repository name used by the LLM Service.
+      promptIf: !expr AgentStudioInstall && AgentStudioLlmServiceOnPrem && ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade')
+      prompt: "Enter the Digital.ai Agent Studio LLM Service image repository name:"
+      description: Digital.ai Agent Studio LLM Service container image repository name used by the LLM Service.
     - name: ImageNameLlmService
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ReleaseAssistantLlmServiceOnPrem && ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade')
-      prompt: "Enter the Release AI Assistant LLM Service image name (eg: <imageName> from <repositoryName>/<imageName>:<tagName>):"
-      description: Release AI Assistant LLM Service container image name used by the LLM Service.
+      promptIf: !expr AgentStudioInstall && AgentStudioLlmServiceOnPrem && ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade')
+      prompt: "Enter the Digital.ai Agent Studio LLM Service image name (eg: <imageName> from <repositoryName>/<imageName>:<tagName>):"
+      description: Digital.ai Agent Studio LLM Service container image name used by the LLM Service.
       default: llm-service-api
     - name: ImageTagLlmService
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ReleaseAssistantLlmServiceOnPrem && ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade')
-      prompt: "Enter the Release AI Assistant LLM Service image tag:"
-      description: Release AI Assistant LLM Service container image tag used by the LLM Service.
-    - name: ReleaseAssistantAiLlmBaseUrl
+      promptIf: !expr AgentStudioInstall && AgentStudioLlmServiceOnPrem && ServerType == 'dai-release' && (ProcessType == 'install' || ProcessType == 'upgrade')
+      prompt: "Enter the Digital.ai Agent Studio LLM Service image tag:"
+      description: Digital.ai Agent Studio LLM Service container image tag used by the LLM Service.
+    - name: AgentStudioAiLlmBaseUrl
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: false
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && !ReleaseAssistantLlmServiceOnPrem && (ProcessType == 'install' || (ProcessType == 'upgrade' && !(ReleaseAssistantLlmServiceUpgrade == 'existing' && ReleaseAssistantEnabledOnCr)))
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && !AgentStudioLlmServiceOnPrem && (ProcessType == 'install' || (ProcessType == 'upgrade' && !(AgentStudioLlmServiceUpgrade == 'existing' && AgentStudioEnabledOnCr)))
       prompt: "Enter external LLM API base URL:"
-      description: Base URL used by Release AI Assistant for AI LLM API. An external LLM service is required when the embedded LLM Service is not installed. When embedded LLM Service is enabled, this value is auto-set to the in-cluster LLM Service URL.
+      description: Base URL used by Digital.ai Agent Studio for AI LLM API. An external LLM service is required when the embedded LLM Service is not installed. When embedded LLM Service is enabled, this value is auto-set to the in-cluster LLM Service URL.
       allowEmpty: false
-      default: !expr "ReleaseAssistantLlmServiceOnPrem ? ('http://' + CrName + '-llm-service.' + Namespace + ':9000/llm') : (ProcessType == 'upgrade' && ReleaseAssistantEnabledOnCr && !ReleaseAssistantLlmServiceEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.config.aiLlm.baseUrl', true) : '')"
+      default: !expr "AgentStudioLlmServiceOnPrem ? ('http://' + CrName + '-llm-service.' + Namespace + ':9000/llm') : (ProcessType == 'upgrade' && AgentStudioEnabledOnCr && !AgentStudioLlmServiceEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.config.aiLlm.baseUrl', true) : '')"
     - name: DefaultLlmServiceProviderConfig
       type: Input
       saveInXlvals: true
@@ -2234,54 +2234,54 @@ spec:
           }
         }
       description: Default values for the LLM Service provider JSON config editor.
-    - name: ReleaseAssistantLlmServiceProviderConfig
+    - name: AgentStudioLlmServiceProviderConfig
       type: Editor
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ReleaseAssistantLlmServiceOnPrem && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantLlmServiceReuseExisting))
+      promptIf: !expr AgentStudioInstall && AgentStudioLlmServiceOnPrem && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioLlmServiceReuseExisting))
       prompt: "Provide LLM Service provider JSON config:"
       description: JSON configuration used to seed the default LLM provider.
-      default: !expr "ProcessType == 'upgrade' && ReleaseAssistantLlmServiceEnabledOnCr && yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.llm-service-helm-chart.config.provider.config', true) != '' ? yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.llm-service-helm-chart.config.provider.config', true) : DefaultLlmServiceProviderConfig"
-    - name: ReleaseAssistantLlmServiceSystemModelAliasMappings
+      default: !expr "ProcessType == 'upgrade' && AgentStudioLlmServiceEnabledOnCr && yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.llm-service-helm-chart.config.provider.config', true) != '' ? yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.llm-service-helm-chart.config.provider.config', true) : DefaultLlmServiceProviderConfig"
+    - name: AgentStudioLlmServiceSystemModelAliasMappings
       type: Editor
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ReleaseAssistantLlmServiceOnPrem && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !ReleaseAssistantLlmServiceReuseExisting))
+      promptIf: !expr AgentStudioInstall && AgentStudioLlmServiceOnPrem && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !AgentStudioLlmServiceReuseExisting))
       prompt: "Provide LLM Service system model alias mappings JSON (optional):"
       description: JSON object mapping system aliases to provider-specific model names.
-      default: !expr "ProcessType == 'upgrade' && ReleaseAssistantLlmServiceEnabledOnCr && yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.llm-service-helm-chart.config.provider.systemModelAliasMappings', true) != '' ? yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.llm-service-helm-chart.config.provider.systemModelAliasMappings', true) : '{}'"
-    - name: ReleaseAssistantLlmServiceAccountId
+      default: !expr "ProcessType == 'upgrade' && AgentStudioLlmServiceEnabledOnCr && yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.llm-service-helm-chart.config.provider.systemModelAliasMappings', true) != '' ? yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.llm-service-helm-chart.config.provider.systemModelAliasMappings', true) : '{}'"
+    - name: AgentStudioLlmServiceAccountId
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
       promptIf: !expr false
       prompt: "Account ID for LLM Service (auto-derived):"
-      description: Auto-derived from ReleaseAssistantAccountId.
+      description: Auto-derived from AgentStudioAccountId.
       allowEmpty: false
-      default: !expr ReleaseAssistantAccountId
-    - name: ReleaseAssistantLlmServiceIssuerPattern
+      default: !expr AgentStudioAccountId
+    - name: AgentStudioLlmServiceIssuerPattern
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
       promptIf: !expr false
       prompt: "Issuer URL pattern for LLM Service (auto-derived):"
-      description: Auto-derived from ReleaseAssistantOidcIssuerUri.
+      description: Auto-derived from AgentStudioOidcIssuerUri.
       allowEmpty: false
-      default: !expr "ReleaseAssistantOidcIssuerUri == '' ? ((OidcConfigType == 'external' || OidcConfigType == 'identity-service') ? yamlPath(ExternalOidcConf, 'issuer') : yamlPath(CurrentCrYaml, 'spec.oidc.issuer', true)) : ReleaseAssistantOidcIssuerUri"
-    - name: ReleaseAssistantAiLlmChatModel
+      default: !expr "AgentStudioOidcIssuerUri == '' ? ((OidcConfigType == 'external' || OidcConfigType == 'identity-service') ? yamlPath(ExternalOidcConf, 'issuer') : yamlPath(CurrentCrYaml, 'spec.oidc.issuer', true)) : AgentStudioOidcIssuerUri"
+    - name: AgentStudioAiLlmChatModel
       type: Input
       saveInXlvals: true
       ignoreIfSkipped: true
       overrideDefault: true
-      promptIf: !expr ReleaseAssistantInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !(ReleaseAssistantLlmServiceUpgrade == 'existing' && ReleaseAssistantEnabledOnCr)))
-      prompt: "Enter Release AI Assistant chat model:"
-      description: Chat model name used by Release AI Assistant (config.aiLlm.chatModel).
+      promptIf: !expr AgentStudioInstall && ServerType == 'dai-release' && (ProcessType == 'install' || (ProcessType == 'upgrade' && !(AgentStudioLlmServiceUpgrade == 'existing' && AgentStudioEnabledOnCr)))
+      prompt: "Enter Digital.ai Agent Studio chat model:"
+      description: Chat model name used by Digital.ai Agent Studio (config.aiLlm.chatModel).
       allowEmpty: false
-      default: !expr "ProcessType == 'upgrade' && ServerType == 'dai-release' && ReleaseAssistantEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.release-assistant-helm-chart.config.aiLlm.chatModel', true) : ''"
+      default: !expr "ProcessType == 'upgrade' && ServerType == 'dai-release' && AgentStudioEnabledOnCr ? yamlPath(CurrentCrYaml, 'spec.dai-agent-studio-helm-chart.config.aiLlm.chatModel', true) : ''"
     - name: RemoteRunnerGeneration
       type: Confirm
       saveInXlvals: true
